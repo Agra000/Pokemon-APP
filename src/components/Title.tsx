@@ -1,11 +1,11 @@
-import { Typography } from '@mui/material'
+import { Typography } from "@mui/material";
 
-function Title({titleName}) {
+function Title({ titleName }) {
   return (
-    <Typography variant="h3" component="h2" textAlign={"center"} marginTop={2}>
-        {titleName}
+    <Typography variant="h3" component="h2" className="text-center" marginTop={3}> {/* bug tailwind di sini kak */}
+      {titleName}
     </Typography>
-  )
+  );
 }
 
-export default Title
+export default Title;
