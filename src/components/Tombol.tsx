@@ -1,7 +1,14 @@
 import { Button } from "@mui/material";
-import React from "react";
 
-function Tombol({ title, click, dis }) {
+function Tombol({
+  title,
+  click,
+  dis,
+}: {
+  title: string;
+  click: () => void;
+  dis: boolean;
+}) {
   return (
     <Button
       sx={{

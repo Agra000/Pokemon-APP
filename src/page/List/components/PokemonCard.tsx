@@ -1,7 +1,7 @@
 import { Card } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-function PokemonCard({ nama, image }) {
+function PokemonCard({ nama, image }: { nama: string; image: string }) {
   const navigate = useNavigate();
 
   return (

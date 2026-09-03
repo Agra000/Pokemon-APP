@@ -5,9 +5,15 @@ import Title from "../../components/Title";
 import axios from "axios";
 import Tombol from "../../components/Tombol";
 
+interface DataInterface {
+  id: number;
+  name: string;
+  image: string;
+}
+
 function PokemonList() {
   const [MAX_POKEMON, setMaxPoke] = useState(0);
-  const [pokemon, setPokemon] = useState([]);
+  const [pokemon, setPokemon] = useState<DataInterface[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [page, setPage] = useState(() => {
@@ -23,9 +29,9 @@ function PokemonList() {
         `https://pokeapi.co/api/v2/pokemon?/limit=${limit}&offset=${page}`,
       );
       setMaxPoke(res.data.count);
-      const detailedResponse = res.data.results.map((p) => axios.get(p.url));
+      const detailedResponse = res.data.results.map((p: { url: string; }) => axios.get(p.url));
       const withImage = await Promise.all(detailedResponse);
-      const completeData = withImage.map((res) => ({
+      const completeData: DataInterface[] = withImage.map((res) => ({
         name: res.data.name,
         image: res.data.sprites.other["official-artwork"].front_default,
         id: res.data.id,

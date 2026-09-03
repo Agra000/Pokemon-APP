@@ -1,7 +1,8 @@
-import { Card, Container, Grid, Typography } from "@mui/material";
+import { Card, Grid, Typography } from "@mui/material";
 import { useState } from "react";
 
-function ImageSprites({ detail }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function ImageSprites({ detail }: { detail: any }) {
   const [spritesList] = useState([
     "back_default",
     "back_female",

@@ -1,6 +1,24 @@
 import { Card, Grid, Typography } from "@mui/material";
 
-function PokemonStats({ detail }) {
+interface PokemonMove {
+  move: {
+    name: string;
+  };
+  id?: number;
+}
+
+interface PokemonDetail {
+  id: number;
+  height: number;
+  weight: number;
+  moves: PokemonMove[];
+}
+
+interface PokemonStatsProps {
+  detail: PokemonDetail;
+}
+
+function PokemonStats({ detail }: PokemonStatsProps) {
   console.log(detail);
 
   return (
